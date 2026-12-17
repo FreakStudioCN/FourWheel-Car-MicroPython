@@ -99,6 +99,7 @@ class Encoder:
             self._pcnt = PCNT(unit, min=-32000, max=32000)
             self._pcnt.init(channel=0, pin=self.pin_a, rising=PCNT.INCREMENT, falling=PCNT.IGNORE,
                             mode_pin=self.pin_b, mode_low=PCNT.NORMAL, mode_high=PCNT.REVERSE)
+            self._pcnt.init(filter=400)  # 80 MHz, 5 us
             self._pcnt.value(0)
             self._previous = 0
             self._pcnt.start()
